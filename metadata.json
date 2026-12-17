@@ -1,0 +1,6 @@
+{
+  "name": "ระบบตัดเกรดนักเรียน v8.0 (ปพ.)",
+  "description": "ระบบประเมินผลการเรียนและออกเอกสาร ปพ.5 และ ปพ.6 ครบวงจร พร้อมจัดการห้องเรียน เวลาเรียน ประเมิน 3 ด้าน ซ่อมเสริม และซิงก์คลาวด์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
