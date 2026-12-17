@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   exportCSVRows,
   exportXlsx,
@@ -15,6 +15,8 @@ import {
   type ParsedFileResult,
   type SupportedFileExt,
 } from '../utils/fileParser';
+import ErrorBoundary from './ErrorBoundary';
+import GoogleDrivePanel from './GoogleDrivePanel';
 
 const EXT_META: Record<SupportedFileExt, { badge: string; label: string; badgeClass: string }> = {
   pdf: { badge: 'PDF', label: 'เอกสาร PDF', badgeClass: 'r-admin' },
@@ -73,6 +75,7 @@ export default function FileUploadCenter() {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
+  const [sourceTab, setSourceTab] = useState<'local' | 'drive'>('local');
   const [files, setFiles] = useState<ParsedFileResult[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [sheetIdx, setSheetIdx] = useState(0);
@@ -159,7 +162,7 @@ export default function FileUploadCenter() {
     };
   }, [activeFile, pdfPage, pdfScale, pdfViewMode]);
 
-  const handleFiles = async (fileList: FileList | File[]) => {
+  const handleFiles = useCallback(async (fileList: FileList | File[]) => {
     const arr = Array.from(fileList);
     if (!arr.length) return;
     setBusy(true);
@@ -186,6 +189,7 @@ export default function FileUploadCenter() {
       setQuery('');
       setShowRawText(false);
       setPdfViewMode(newest.ext === 'pdf' ? 'canvas' : 'table');
+      setSourceTab('local');
       toast(`อ่านไฟล์สำเร็จ ${parsedList.length} ไฟล์`, 'ok');
     }
     if (errors.length) {
@@ -193,7 +197,18 @@ export default function FileUploadCenter() {
       toast(errors[0], 'er', 4500);
     }
     setBusy(false);
-  };
+  }, []);
+
+  useEffect(() => {
+    const onOpenDriveFile = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ file?: File }>).detail;
+      if (detail?.file) {
+        void handleFiles([detail.file]);
+      }
+    };
+    window.addEventListener('gs-open-drive-file', onOpenDriveFile);
+    return () => window.removeEventListener('gs-open-drive-file', onOpenDriveFile);
+  }, [handleFiles]);
 
   const selectFile = (file: ParsedFileResult) => {
     setActiveId(file.id);
@@ -291,7 +306,38 @@ export default function FileUploadCenter() {
 
   return (
     <div>
-      {/* 1. Upload Card */}
+      {/* Workspace Mode Switcher */}
+      <div className="termbar">
+        <span className="lbl">แหล่งไฟล์:</span>
+        <button
+          type="button"
+          className={`tb nolk${sourceTab === 'local' ? ' on' : ''}`}
+          onClick={() => setSourceTab('local')}
+        >
+          📂 อัปโหลดจากเครื่อง ({files.length})
+        </button>
+        <button
+          type="button"
+          className={`tb nolk${sourceTab === 'drive' ? ' on' : ''}`}
+          onClick={() => setSourceTab('drive')}
+        >
+          ☁️ Google Drive
+        </button>
+      </div>
+
+      {sourceTab === 'drive' && (
+        <ErrorBoundary fallbackTitle="ไม่สามารถเชื่อมต่อ Google Drive ได้">
+          <GoogleDrivePanel
+            onOpenInViewer={async (file) => {
+              await handleFiles([file]);
+            }}
+          />
+        </ErrorBoundary>
+      )}
+
+      {sourceTab === 'local' && (
+        <>
+          {/* 1. Upload Card */}
       <div className="card up">
         <h2>
           📂 ศูนย์อัปโหลดและแสดงผลไฟล์ (PDF / Excel / CSV / JSON)
@@ -713,6 +759,8 @@ export default function FileUploadCenter() {
             </div>
           )}
         </div>
+      )}
+        </>
       )}
     </div>
   );

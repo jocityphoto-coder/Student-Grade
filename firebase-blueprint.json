@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and role assignment for authenticated users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["teacher", "admin"],
+          "description": "Application role assigned to the user"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "DriveBackupRecord": {
+      "title": "DriveBackupRecord",
+      "description": "Catalog record linking a Google Drive file or backup to a user's grading workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Name of the file in Google Drive",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "driveFileId": {
+          "type": "string",
+          "description": "Google Drive file ID",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "webViewLink": {
+          "type": "string",
+          "description": "HTTPS URL to open the file in Google Drive",
+          "maxLength": 500,
+          "pattern": "^https://.*"
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type of the file",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["json", "xlsx", "pdf", "csv", "other"],
+          "description": "Logical grading file category"
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "School name metadata",
+          "maxLength": 150
+        },
+        "roomCount": {
+          "type": "integer",
+          "description": "Number of rooms in backup"
+        },
+        "studentCount": {
+          "type": "integer",
+          "description": "Number of students in backup"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "File size in bytes"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fileName",
+        "driveFileId",
+        "mimeType",
+        "kind",
+        "roomCount",
+        "studentCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and role records indexed by UID."
+    },
+    "/driveBackups/{backupId}": {
+      "schema": { "$ref": "#/entities/DriveBackupRecord" },
+      "description": "Google Drive file and backup metadata records owned by individual users."
+    }
+  }
+}

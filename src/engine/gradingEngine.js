@@ -2534,10 +2534,10 @@ function gdSaveCfg(){lsSet(GD_KEY,{id:$('gdId').value.trim(),folder:$('gdFolder'
 function gdFolderId(){const v=$('gdFolder').value.trim();if(!v)return '';const m=/folders\/([\w-]+)/.exec(v)||/[?&]id=([\w-]+)/.exec(v);
   return m?m[1]:(/^[\w-]{10,}$/.test(v)?v:null);}
 async function gdClient(){if(IS_FILE)throw new Error('ใช้ได้เมื่อเปิดผ่านเว็บ https — เปิดจากไฟล์ในเครื่องใช้ไม่ได้');
-  const id=$('gdId').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(id))throw new Error('OAuth Client ID ต้องลงท้ายด้วย .apps.googleusercontent.com');
+  const id=$('gdId')?$('gdId').value.trim():'';if(!/\.apps\.googleusercontent\.com$/.test(id))throw new Error('กรุณาใช้ปุ่ม Sign in with Google ในแท็บ ☁️ คลาวด์ หรือ 📂 อัปโหลดไฟล์');
   if(!(window.google&&google.accounts&&google.accounts.oauth2))await loadScript('https://accounts.google.com/gsi/client');
   if(!GD.cli||GD.cid!==id){GD.cid=id;GD.tok='';
-    GD.cli=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.file',
+    GD.cli=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive',
       callback:r=>{const f=GD.wait;GD.wait=null;if(!f)return;if(r.error){f.no(new Error(r.error_description||r.error));return;}
         GD.tok=r.access_token;GD.exp=Date.now()+(+r.expires_in||3600)*1000-60000;gdSt('ok','เชื่อมต่อ Google แล้ว');f.ok(GD.tok);},
       error_callback:e=>{const f=GD.wait;GD.wait=null;if(f)f.no(new Error(e&&e.type==='popup_closed'?'ปิดหน้าต่างเข้าสู่ระบบก่อนเสร็จ':'เปิดหน้าต่างเข้าสู่ระบบไม่ได้ (ตรวจการบล็อกป๊อปอัป)'));}});}
@@ -2651,6 +2651,22 @@ function getFileImportContext(){
   };
 }
 
+function buildGradingBackupPayload(kind){
+  if(!DB)throw new Error('ระบบยังโหลดข้อมูลไม่เสร็จ');
+  if(kind==='xlsx'){
+    const list=allSheets();
+    if(!list.length)throw new Error('ยังไม่มีรายวิชาสำหรับสร้างไฟล์ Excel');
+    const blob=makeXlsx(list.map(({room,sheet})=>({name:roomLabel(room)+' '+(sheet.code||sheet.name),rows:scoreRows(sheet)})));
+    const fileName=safeName(`คะแนนทุกวิชา_${schoolName()||'ระบบตัดเกรด'}_${todayISO()}`)+'.xlsx';
+    const stuSet=new Set();list.forEach(({sheet})=>sheet.stu.forEach(s=>stuSet.add(s.id||s.name||s.uid)));
+    return{blob,fileName,mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',schoolName:schoolName()||'',roomCount:DB.rooms.length,studentCount:stuSet.size};
+  }
+  const fileName=safeName(`สำรองทั้งระบบ_${schoolName()||'ระบบตัดเกรด'}_${todayISO()}`)+'.json';
+  const blob=new Blob([JSON.stringify({app:'grade-system',ver:VER,scope:'all',t:Date.now(),by:ME?ME.name:'',school:schoolName(),data:DB})],{type:'application/json'});
+  const stuSet=new Set();allSheets().forEach(({sheet})=>sheet.stu.forEach(s=>stuSet.add(s.id||s.name||s.uid)));
+  return{blob,fileName,mimeType:'application/json',schoolName:schoolName()||'',roomCount:DB.rooms.length,studentCount:stuSet.size};
+}
+
 function attachWindowGlobals(){
   const fns={
     $,audPage,resetAudPage,selRoom,selSheet,delStu,fixPick,qToggle,histDl,histRestore,cloudHistDl,cloudHistRestore,
@@ -2674,7 +2690,7 @@ function attachWindowGlobals(){
     snapNow,clearHist,unlockRoomAll,renderLockPane,saveLockCfg,clearAuditFilter,exportAudit,
     printAudit,purgeAudit,openEditMe,renderUsers,luAdd,refreshUsers,exportUsers,saveSecCfg,
     printManual,applyPending,doUndo,doRedo,toast,importPayload,importParsedRows,fillPasteFromArrays,
-    exportXlsx,exportCSVRows,getFileImportContext
+    exportXlsx,exportCSVRows,getFileImportContext,buildGradingBackupPayload
   };
   Object.assign(window,fns);
 }
@@ -2711,5 +2727,5 @@ export {
   snapNow,clearHist,unlockRoomAll,renderLockPane,saveLockCfg,clearAuditFilter,exportAudit,
   printAudit,purgeAudit,openEditMe,renderUsers,luAdd,refreshUsers,exportUsers,saveSecCfg,
   printManual,applyPending,doUndo,doRedo,toast,importPayload,importParsedRows,fillPasteFromArrays,
-  exportXlsx,exportCSVRows,getFileImportContext
+  exportXlsx,exportCSVRows,getFileImportContext,buildGradingBackupPayload
 };

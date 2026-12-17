@@ -114,7 +114,7 @@ export default function HeaderShell() {
             </span>
           </button>
           <button type="button" className="nv up" data-p="p17">
-            📂 อัปโหลดไฟล์
+            📂 อัปโหลดไฟล์ &amp; Drive
           </button>
           <button type="button" className="nv" data-p="p16">
             📖 คู่มือ

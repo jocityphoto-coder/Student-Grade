@@ -185,4 +185,14 @@ export declare function importParsedRows(rows: string[][], sourceName: string): 
 export declare function fillPasteFromArrays(ids: string[], names: string[]): boolean;
 export declare function exportXlsx(name: string, sheets: { name: string; rows: (string | number)[][] }[]): void;
 export declare function exportCSVRows(name: string, rows: (string | number)[][]): void;
+export interface GradingBackupPayload {
+  blob: Blob;
+  fileName: string;
+  mimeType: string;
+  schoolName: string;
+  roomCount: number;
+  studentCount: number;
+}
+
 export declare function getFileImportContext(): FileImportContext;
+export declare function buildGradingBackupPayload(kind: 'json' | 'xlsx'): GradingBackupPayload;

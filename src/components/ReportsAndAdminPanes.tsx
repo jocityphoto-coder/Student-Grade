@@ -17,10 +17,6 @@ import {
   fbPullNow,
   fbPush,
   gShowCfg,
-  gdAuth,
-  gdLogout,
-  gdOpen,
-  gdUp,
   loadCloudHist,
   lockAfterVerify,
   luAdd,
@@ -58,6 +54,8 @@ import {
   snapNow,
   unlockRoomAll,
 } from '../engine/gradingEngine.js';
+import ErrorBoundary from './ErrorBoundary';
+import GoogleDrivePanel from './GoogleDrivePanel';
 
 export default function ReportsAndAdminPanes() {
   return (
@@ -597,49 +595,9 @@ export default function ReportsAndAdminPanes() {
           </p>
         </div>
 
-        <div className="card">
-          <h2>🌐 สำรองไฟล์ไป Google Drive</h2>
-          <div className="row">
-            <div className="f flex-[1_1_300px]">
-              <label htmlFor="gdId">OAuth Client ID</label>
-              <input
-                id="gdId"
-                className="nolk"
-                placeholder="xxxxxxxx.apps.googleusercontent.com"
-                spellCheck={false}
-              />
-            </div>
-            <div className="f flex-[1_1_260px]">
-              <label htmlFor="gdFolder">ลิงก์หรือรหัสโฟลเดอร์ (เว้นว่าง = My Drive)</label>
-              <input id="gdFolder" className="nolk" spellCheck={false} />
-            </div>
-            <span className="st" id="gdSt">
-              <span className="dot" />
-              <span id="gdTxt">ยังไม่ได้เชื่อมต่อ</span>
-            </span>
-          </div>
-          <div className="row mt-[9px]">
-            <button type="button" className="b1 nolk" onClick={() => void gdAuth()}>
-              🔑 เชื่อมต่อ Google
-            </button>
-            <button type="button" className="b3 nolk" onClick={() => void gdUp('json')}>
-              📤 อัปโหลด .json ทั้งระบบ
-            </button>
-            <button type="button" className="b3 nolk" onClick={() => void gdUp('xlsx')}>
-              📤 อัปโหลด Excel ทุกวิชา
-            </button>
-            <button type="button" className="b2 nolk" onClick={() => gdOpen()}>
-              📁 เปิดโฟลเดอร์
-            </button>
-            <button type="button" className="b2 nolk" onClick={() => gdLogout()}>
-              ⏏ ยกเลิกการเชื่อมต่อ
-            </button>
-          </div>
-          <p className="hint">
-            ใช้ได้เมื่อเปิดผ่านเว็บ https · ต้องสร้าง OAuth Client ID (Web) ใน Google Cloud Console และเพิ่มโดเมนเว็บใน
-            Authorized JavaScript origins
-          </p>
-        </div>
+        <ErrorBoundary fallbackTitle="ไม่สามารถโหลด Google Drive ได้">
+          <GoogleDrivePanel compact />
+        </ErrorBoundary>
       </div>
 
       {/* ================= p12 : 🕘 ประวัติเวอร์ชัน ================= */}
