@@ -1286,7 +1286,7 @@ export default function ReportsAndAdminPanes() {
         <div className="man" id="manualDoc">
           <h2>📖 คู่มือการใช้งานระบบตัดเกรดนักเรียน</h2>
           <p className="text-center text-[var(--mut)]" id="manLead">
-            ฉบับ v8.0
+            ฉบับ v1.0
           </p>
 
           <div className="toc">

@@ -1,11 +1,11 @@
 /* === SCRIPT PART 1 === */
 /* =====================================================================
-   ระบบตัดเกรดนักเรียน v8.0 — ส่วนที่ 3/7 : Core
+   ระบบตัดเกรดนักเรียน v1.0 — ส่วนที่ 3/7 : Core
    ค่าคงที่ · ยูทิลิตี้ · โครงสร้างข้อมูล · บันทึก/โหลด · Undo/Redo
    คำนวณเกรด · Modal/Toast · 📅 ปฏิทิน · พิมพ์ · CSV/Excel ออฟไลน์
    นำทาง/คีย์ลัด · คู่มือบทที่ 1–25
    ===================================================================== *//* ---------- 1) ค่าคงที่ ---------- */
-const VER='8.0';
+const VER='1.0';
 const K={DB:'gs8_db',HIST:'gs8_hist',AUDIT:'gs8_audit',AQ:'gs8_aq',UI:'gs8_ui',FB:'gs8_fbcfg',SEC:'gs8_sec',LOCKCFG:'gs8_lockcfg'};
 const LEVELS=['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6'];
 const GROUPS=[{n:'ภาษาไทย',c:'ท'},{n:'คณิตศาสตร์',c:'ค'},{n:'วิทยาศาสตร์และเทคโนโลยี',c:'ว'},{n:'สังคมศึกษา ศาสนา และวัฒนธรรม',c:'ส'},
@@ -333,7 +333,7 @@ function manV7HTML(){const gt='<table><tr><th>คะแนนรวม</th><th>�
   GRADE_CUT.map(([c,g],i)=>`<tr><td>${i?c+' – '+(GRADE_CUT[i-1][0]-1):'80 – 100'}</td><td><b>${g}</b></td><td>${GRADE_TXT[g]}</td></tr>`).join('')+'</table>';
   return `
 <h3 class="g" id="m1">บทที่ 1 — ติดตั้งและเริ่มต้นใช้งาน</h3>
-<ol class="step"><li>บันทึกไฟล์เป็น <code>grade-system-v8.html</code> (UTF-8) แล้วเปิดด้วย Google Chrome หรือ Microsoft Edge เวอร์ชันล่าสุด</li>
+<ol class="step"><li>บันทึกไฟล์เป็น <code>grade-system-v1.html</code> (UTF-8) แล้วเปิดด้วย Google Chrome หรือ Microsoft Edge เวอร์ชันล่าสุด</li>
 <li><b>เปิดครั้งแรก</b> จะพบหน้า <b>🎓 ตั้งค่าเริ่มต้นระบบ</b> → กรอกชื่อที่แสดง · ชื่อผู้ใช้ (ภาษาอังกฤษตัวเล็ก) · รหัสผ่านอย่างน้อย 6 ตัว → กด <b>✅ สร้างบัญชีและเริ่มใช้งาน</b> → ท่านเป็น<b>ผู้ดูแลระบบอัตโนมัติ</b></li>
 <li>ครั้งถัดไปเข้าที่หน้า <b>🔑 เข้าใช้งานระบบ</b> (รายละเอียดบทที่ 29)</li>
 <li>ลำดับงาน: 🎓 ตั้งปีการศึกษา → ⚙️ สร้างห้อง/รายวิชา → วางรายชื่อ → ✏️ กรอกคะแนน → ✅ ตรวจสอบ → 🖨 พิมพ์ → 🔒 ล็อกผล</li></ol>
@@ -464,7 +464,7 @@ function coreInit(){
 
 /* === SCRIPT PART 2 === */
 /* =====================================================================
-   ระบบตัดเกรดนักเรียน v8.0 — ส่วนที่ 4A/7
+   ระบบตัดเกรดนักเรียน v1.0 — ส่วนที่ 4A/7
    สิทธิ์ 4 ระดับ · บัญชีในเครื่อง (คนแรก = ผู้ดูแลระบบ) · เข้า/ออกระบบ
    ล็อกผล · คำขอเปิดแก้ไข · Audit Log · จัดการผู้ใช้
    คลาวด์ Firebase (ซิงก์ · ผู้ใช้คลาวด์ · Security Rules · ประวัติบนคลาวด์)
@@ -1204,7 +1204,7 @@ function authBoot(){bindAuthUI();
 /* boot ตัวเต็มอยู่ในส่วนที่ 3 (4B-1) */
 /* === SCRIPT PART 3 === */
 /* =====================================================================
-   ระบบตัดเกรดนักเรียน v8.0 — ส่วนที่ 4B-1/7
+   ระบบตัดเกรดนักเรียน v1.0 — ส่วนที่ 4B-1/7
    แถบห้อง/วิชา · ⚙️ ตั้งค่า & รายชื่อ · ✏️ กรอกคะแนน · 🗓 เวลาเรียน
    📋 ประเมิน 3 ด้าน · 🛠 ซ่อม/แก้ผล · ประวัติเวอร์ชัน · renderAll · boot()
    ===================================================================== *//* ---------- 1) ตัวช่วยทั่วไป ---------- */
@@ -1771,7 +1771,7 @@ function renderAll(){if(!DB)return;fixCur();const sid=DB.cur.sheet;if(sid!==SEL_
   if(ME){renderTab(curTab());v8AfterRender();}uxUpdate();}
 
 /* ---------- 14) ผูกเหตุการณ์ · เริ่มระบบ ---------- */
-function bindUI(){if(window.__UIB1)return;window.__UIB1=true;const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn);};
+function bindUI(){if(window.__UIB1)return;window.__UIB1=true;const on=(id,ev,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener(ev,fn);};
   on('tbody','change',onScoreChange);on('tbody','input',overLive);
   on('atBody','change',onAttChange);on('atHead','click',e=>{const th=e.target.closest('[data-ses]');if(th)delSession(th.dataset.ses);});
   ['rdBody','chBody','acBody'].forEach(i=>{on(i,'change',onAsChange);on(i,'input',overLive);});
@@ -1779,7 +1779,7 @@ function bindUI(){if(window.__UIB1)return;window.__UIB1=true;const on=(id,ev,fn)
   Object.keys(SUBJ_F).forEach(i=>on(i,'change',e=>onSubjSet(e.target)));on('ckYear','change',onYearToggle);
   ['atWm','atWl','atWp','atWx'].forEach(i=>on(i,'change',onAttW));on('atAuto','change',onAttAuto);
   ['acPass','acAtt','acAuto'].forEach(i=>on(i,'change',e=>onAcSet(e.target)));
-  const rk=[...Object.keys(RC_DEF),'rmMiss','rmPass','rmPlace'];rk.forEach(i=>{on(i,'change',onRiskPref);if($(i))$(i).classList.add('nolk');});
+  const rk=[...Object.keys(RC_DEF),'rmMiss','rmPass','rmPlace'];rk.forEach(i=>{on(i,'change',onRiskPref);const el=document.getElementById(i);if(el)el.classList.add('nolk');});
   on('rbody','change',e=>{const u=e.target.dataset.rsel;if(u){e.target.checked?RSEL.add(u):RSEL.delete(u);}});
   on('fxPanel','input',e=>{overLive(e);fixPredict();});
   on('fQ','input',debounce(()=>renderScore(),200));['fMin','fMax'].forEach(i=>on(i,'input',debounce(()=>renderScore(),300)));
@@ -1798,7 +1798,7 @@ function boot(){if(window.__BOOTED)return;window.__BOOTED=true;
 
 /* === SCRIPT PART 4 === */
 /* =====================================================================
-   ระบบตัดเกรดนักเรียน v8.0 — ส่วนที่ 4B-2/1
+   ระบบตัดเกรดนักเรียน v1.0 — ส่วนที่ 4B-2/1
    ตัวลงทะเบียน 4B-2 · โหลดข้อมูลที่ฝังในไฟล์ · คำนวณค่า “กรอกข้ามวิชา”
    ตัวช่วยงานพิมพ์ · 🖼 หน้าปก · 📗 Excel/CSV · 📂 นำเข้าไฟล์
    🖨 ประกาศผล · ใบคะแนน · เวลาเรียน · ประเมิน 3 ด้าน · ใบตามงาน · ใบแก้ผล
@@ -1918,7 +1918,7 @@ function upLogo(ev){const f=ev.target.files[0];ev.target.value='';if(!f)return;i
   rd.readAsDataURL(f);}
 function delLogo(){if(!cfgOk()){cfgDeny();return;}if(!DB.cfg.logo){toast('ยังไม่มีโลโก้','wn');return;}
   lite('ลบโลโก้',()=>{DB.cfg.logo='';A({type:'data',src:'manual',field:'ลบโลโก้'});});renderCover();}
-function printCoverOnly(){applyCvStyle();doPrint(`<div class="cover" style="break-after:auto;page-break-after:auto">${coverBody(curSheet(),curRoom())}</div>`);}
+function printCoverOnly(){applyCvStyle();doPrint(`<div class="cover" style="padding:12mm;box-sizing:border-box;break-after:auto;page-break-after:auto">${coverBody(curSheet(),curRoom())}</div>`,{margin:'0'});}
 
 /* ---------- 5) ✏️ Excel / CSV / นำเข้าไฟล์ ---------- */
 function scoreCols(sh){const C=[],P=sh.yearMode?'ภ1 ':'',W1=sh.yearMode?sh.t1:sh,add=(b,k,m)=>C.push({h:m!=null?`${b} (/${fmt(m)})`:b,b,k});
@@ -2047,7 +2047,7 @@ function printFixAll(){const sh=needSheet();if(!sh)return;const L=sh.stu.filter(
 /* ---------- 9) ลงทะเบียนแท็บ 🖼 + ผูกเหตุการณ์ ---------- */
 TABS.p0=renderCover;
 UIB2.push(()=>{
-  Object.keys(CV_F).forEach(id=>{const e=$(id);if(!e)return;
+  Object.keys(CV_F).forEach(id=>{const e=document.getElementById(id);if(!e)return;
     e.addEventListener('change',()=>onCfgSet(e));
     /* ช่องข้อความในแท็บหน้าปก: ตัวอย่างอัปเดตระหว่างพิมพ์ */
     if(e.closest('#p0')&&e.tagName==='INPUT'&&e.type==='text')e.addEventListener('input',debounce(()=>onCfgSet(e),700));});
@@ -2057,7 +2057,7 @@ UIB2.push(()=>{
 
 /* === SCRIPT PART 5 === */
 /* =====================================================================
-   ระบบตัดเกรดนักเรียน v8.0 — ส่วนที่ 4B-2/2
+   ระบบตัดเกรดนักเรียน v1.0 — ส่วนที่ 4B-2/2
    📊 สรุปทุกวิชา · 📚 รายงานประจำตัว + ⚡ กรอกข้ามวิชา
    📈 เปรียบเทียบพัฒนาการ · 🎓 ปีการศึกษา/เก็บถาวร/เลื่อนชั้น · 🪪 ทะเบียนประวัติ
    ===================================================================== *//* ---------- 1) 📊 สรุป & รายงาน ---------- */
@@ -2344,7 +2344,7 @@ function exportProfile(){const r=pfRoomObj();if(!r){toast('ยังไม่ม
 
 /* ---------- 7) ลงทะเบียนแท็บ + ผูกเหตุการณ์ ---------- */
 TABS.p6=renderSummary;TABS.p7=renderRp;TABS.p8=renderCompare;TABS.p9=renderYear;
-UIB2.push(()=>{const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn);};
+UIB2.push(()=>{const on=(id,ev,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener(ev,fn);};
   on('qBody','change',onQuickChange);on('qBody','input',overLive);
   on('rpBody','change',e=>{const u=e.target.dataset.rp;if(u){e.target.checked?RPSEL.add(u):RPSEL.delete(u);rpInfoUpd();}});
   on('pfBody','change',onPfChange);on('pfBody','click',onPfBlood);
@@ -2355,7 +2355,7 @@ UIB2.push(()=>{const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn
 
 /* === SCRIPT PART 6 === */
 /* =====================================================================
-   ระบบตัดเกรดนักเรียน v8.0 — ส่วนที่ 4B-2/3 (สุดท้าย)
+   ระบบตัดเกรดนักเรียน v1.0 — ส่วนที่ 4B-2/3 (สุดท้าย)
    ✅ ตรวจสอบก่อนประกาศผล · 🕘 ประวัติเวอร์ชัน · 💾 .json · 💿 ไฟล์โปรแกรม
    ⚠️ โซนอันตราย · 🌐 Google Drive · 📖 พิมพ์คู่มือ · ลงทะเบียนแท็บ
    ===================================================================== *//* ---------- 0) เก็บต้นฉบับไฟล์ (ก่อนหน้าจอถูกวาดข้อมูลลงไป) ---------- */
@@ -2529,9 +2529,9 @@ function doWipe(k,sh,r,lb,target,lv){
 
 /* ---------- 7) 🌐 Google Drive (Google Identity Services + Drive API v3) ---------- */
 const GD_KEY='gs8_gd',GD={tok:'',exp:0,cli:null,cid:'',wait:null};
-function gdSt(cls,t){$('gdSt').className='st '+(cls||'');$('gdTxt').textContent=t;}
-function gdSaveCfg(){lsSet(GD_KEY,{id:$('gdId').value.trim(),folder:$('gdFolder').value.trim()});}
-function gdFolderId(){const v=$('gdFolder').value.trim();if(!v)return '';const m=/folders\/([\w-]+)/.exec(v)||/[?&]id=([\w-]+)/.exec(v);
+function gdSt(cls,t){const st=document.getElementById('gdSt'),tx=document.getElementById('gdTxt');if(st)st.className='st '+(cls||'');if(tx)tx.textContent=t;}
+function gdSaveCfg(){const gId=document.getElementById('gdId'),gFld=document.getElementById('gdFolder');lsSet(GD_KEY,{id:gId?gId.value.trim():'',folder:gFld?gFld.value.trim():''});}
+function gdFolderId(){const gFld=document.getElementById('gdFolder');const v=gFld?gFld.value.trim():'';if(!v)return '';const m=/folders\/([\w-]+)/.exec(v)||/[?&]id=([\w-]+)/.exec(v);
   return m?m[1]:(/^[\w-]{10,}$/.test(v)?v:null);}
 async function gdClient(){if(IS_FILE)throw new Error('ใช้ได้เมื่อเปิดผ่านเว็บ https — เปิดจากไฟล์ในเครื่องใช้ไม่ได้');
   const id=$('gdId')?$('gdId').value.trim():'';if(!/\.apps\.googleusercontent\.com$/.test(id))throw new Error('กรุณาใช้ปุ่ม Sign in with Google ในแท็บ ☁️ คลาวด์ หรือ 📂 อัปโหลดไฟล์');
@@ -2571,11 +2571,12 @@ function printManual(){doPrint(`<div class="doc manual">${$('manualDoc').innerHT
 /* ---------- 9) ลงทะเบียนแท็บ + ผูกเหตุการณ์ ---------- */
 TABS.p10=renderVerify;TABS.p12=renderHist;
 const _rsP1=TABS.p1;TABS.p1=()=>{_rsP1();jsonInfoUpd();};
-UIB2.push(()=>{const c=objOf(lsGet(GD_KEY,{}));if($('gdId'))$('gdId').value=c.id||'';if($('gdFolder'))$('gdFolder').value=c.folder||'';
-  ['gdId','gdFolder'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',gdSaveCfg);});
-  /* โหลดสคริปต์ Google ล่วงหน้า กันป๊อปอัปถูกบล็อกตอนกดปุ่ม */
-  if(!IS_FILE&&c.id)setTimeout(()=>loadScript('https://accounts.google.com/gsi/client').catch(()=>{}),3000);
-  const hn=$('hsNote');if(hn)hn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();snapNow();}});
+UIB2.push(()=>{const c=objOf(lsGet(GD_KEY,{}));const gId=document.getElementById('gdId'),gFld=document.getElementById('gdFolder');
+  if(gId)gId.value=c.id||'';if(gFld)gFld.value=c.folder||'';
+  [gId,gFld].forEach(e=>{if(e)e.addEventListener('change',gdSaveCfg);});
+  /* โหลดสคริปต์ Google ล่วงหน้า เฉพาะเมื่อมีการ์ดตั้งค่า GIS เดิม */
+  if(!IS_FILE&&c.id&&gId)setTimeout(()=>loadScript('https://accounts.google.com/gsi/client').catch(()=>{}),3000);
+  const hn=document.getElementById('hsNote');if(hn)hn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();snapNow();}});
 });
 
 /* ---------- 10) React & FileUploadCenter Integration Bridge ---------- */

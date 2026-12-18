@@ -76,7 +76,7 @@ export default function AuthGates() {
           <div className="lgView" id="lgvLogin">
             <h2>🔑 เข้าใช้งานระบบ</h2>
             <div className="lgSub" id="llSub">
-              ระบบตัดเกรดนักเรียน v8.0
+              ระบบตัดเกรดนักเรียน v1.0
             </div>
             <div className="lgFg">
               <label htmlFor="llUser">ชื่อผู้ใช้ (login)</label>

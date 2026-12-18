@@ -48,7 +48,7 @@ export default function HeaderShell() {
       {/* ================= หัวจอ + เมนู ================= */}
       <div className="top">
         <h1>
-          📘 ระบบตัดเกรดนักเรียน v8.0 <span id="schName" className="text-[var(--p)]" />
+          📘 ระบบตัดเกรดนักเรียน v1.0 <span id="schName" className="text-[var(--p)]" />
           <span className="st bg-[#fef3c7] text-[#92400e]" id="yrBadge">
             <span className="dot bg-[#f59e0b]" />
             <span id="yrBadgeTxt">ปีการศึกษา —</span>
